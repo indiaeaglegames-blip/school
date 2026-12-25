@@ -67,3 +67,8 @@ To enable real cross-device support and feedback tracking, replace the local-sto
 ## Branding
 
 The website brand is SciSphere, with a text-based wordmark and a lightweight SVG favicon. The tagline is “Explore Science. Experiment. Discover.” Internal browser storage key names retain their original identifiers so returning learners do not lose locally saved progress or suggestions.
+
+
+## Run with Docker
+
+Build and run the website in a local Nginx container, open it at `http://localhost:8080`, and optionally publish it to Docker Hub. Follow the complete [Week 3 Docker guide](docs/docker.md). The image uses the root `Dockerfile` and excludes Git metadata and local environment files with `.dockerignore`.
