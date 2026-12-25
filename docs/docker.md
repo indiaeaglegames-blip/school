@@ -41,12 +41,20 @@ docker rm scisphere-school
 
 ## 4. Optional: publish the image to Docker Hub
 
-Create/sign in to Docker Hub, then replace `YOUR_DOCKERHUB_USERNAME` with your Docker Hub username:
+The image has been pushed as [`urx96/scisphere-school:week3`](https://hub.docker.com/r/urx96/scisphere-school). To download and run it on another machine:
 
 ```bash
 docker login
-docker tag scisphere-school:week3 YOUR_DOCKERHUB_USERNAME/scisphere-school:week3
-docker push YOUR_DOCKERHUB_USERNAME/scisphere-school:week3
+docker pull urx96/scisphere-school:week3
+docker run -d --name scisphere-school -p 8080:80 urx96/scisphere-school:week3
+```
+
+To rebuild and publish an updated version:
+
+```bash
+docker build -t scisphere-school:week3 .
+docker tag scisphere-school:week3 urx96/scisphere-school:week3
+docker push urx96/scisphere-school:week3
 ```
 
 Do not put a Docker Hub password or access token in the repository. Use the interactive `docker login` prompt. The repository's `auth-config.js` contains a public Supabase browser key; never add a Supabase secret or service-role key to a frontend or image.
