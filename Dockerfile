@@ -1,6 +1,6 @@
 FROM nginx:alpine
 
-COPY . /usr/share/nginx/html/
+COPY index.html rural-virtual-labs.html style.css content.js script.js auth-config.js favicon.svg robots.txt scisphere-logo.png virtual-labs-logo.jpg virtual-labs-mark.jpg /usr/share/nginx/html/
 
 EXPOSE 80
 
